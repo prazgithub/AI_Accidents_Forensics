@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Case History</title>
+
+    <style>
+
+        body{
+            background:#111827;
+            color:white;
+            font-family:Arial;
+            padding:30px;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th,td{
+            border:1px solid #374151;
+            padding:12px;
+            text-align:center;
+        }
+
+        th{
+            background:#1f2937;
+        }
+
+        tr:nth-child(even){
+            background:#1a2332;
+        }
+
+        .home-btn{
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:8px;
+            cursor:pointer;
+            margin-bottom:20px;
+        }
+
+        .evidence-btn{
+            background:#16a34a;
+            color:white;
+            padding:8px 15px;
+            border-radius:6px;
+            text-decoration:none;
+        }
+
+        .evidence-btn:hover{
+            opacity:0.9;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a href="/">
+        <button class="home-btn">
+            ← Back to Dashboard
+        </button>
+    </a>
+
+    <h1>🚔 Accident Case History</h1>
+
+    <table>
+
+        <tr>
+            <th>Case ID</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Cars</th>
+            <th>Bikes</th>
+            <th>Trucks</th>
+            <th>Buses</th>
+            <th>Persons</th>
+            <th>Evidence</th>
+        </tr>
+
+        {% for case in cases %}
+
+        <tr>
+
+            <td>{{ case[0] }}</td>
+            <td>{{ case[1] }}</td>
+            <td>{{ case[2] }}</td>
+
+            <td>{{ case[4] }}</td>
+            <td>{{ case[5] }}</td>
+            <td>{{ case[6] }}</td>
+            <td>{{ case[7] }}</td>
+            <td>{{ case[8] }}</td>
+
+            <td>
+                <a
+                    class="evidence-btn"
+                    href="{{ url_for('static', filename='evidence/' + case[3]) }}"
+                    target="_blank"
+                >
+                    View Evidence
+                </a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>

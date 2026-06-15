@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Accident Forensics System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #111827;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 42px;
+        }
+
+        .header p {
+            color: #9ca3af;
+            margin-top: 10px;
+        }
+
+        .upload-box {
+            background: #1f2937;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        input[type="file"] {
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+
+        .upload-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .report-btn {
+            background: #16a34a;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #1f2937;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #9ca3af;
+            margin-bottom: 10px;
+        }
+
+        .card .value {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .image-box {
+            background: #1f2937;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .analysis-box {
+            background: #1f2937;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .analysis-box h2 {
+            margin-bottom: 15px;
+        }
+
+        .analysis-box p {
+            margin: 8px 0;
+        }
+
+        .severity {
+            background: #991b1b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: 1px solid #374151;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>🚗 AI Accident Forensics System</h1>
+        <p>Vehicle Detection and Accident Analysis Dashboard</p>
+    </div>
+
+    <div class="upload-box">
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image">
+            <button type="submit" class="upload-btn">
+                Analyze Image
+            </button>
+        </form>
+    </div>
+
+    {% if result %}
+
+    <div class="stats-grid">
+
+        <div class="card">
+            <h3>Cars</h3>
+            <div class="value">{{ result.cars }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Persons</h3>
+            <div class="value">{{ result.persons }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Trucks</h3>
+            <div class="value">{{ result.trucks }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Bikes</h3>
+            <div class="value">{{ result.bikes }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Buses</h3>
+            <div class="value">{{ result.buses }}</div>
+        </div>
+
+    </div>
+
+    <div class="image-box">
+        <h2>🔍 AI Detected Objects</h2>
+        <br>
+
+        <img src="{{ url_for('static', filename='uploads/detected.jpg') }}">
+    </div>
+
+    <div class="analysis-box">
+
+        <h2>🚨 Severity Assessment</h2>
+
+        <div class="severity">
+            <p><b>Severity Score:</b> {{ result.severity_score }}</p>
+            <p><b>Severity Level:</b> {{ result.severity_level }}</p>
+        </div>
+
+        <hr>
+
+        <h2>📷 Image Analysis</h2>
+
+        <p><b>Width:</b> {{ result.width }} px</p>
+        <p><b>Height:</b> {{ result.height }} px</p>
+        <p><b>Channels:</b> {{ result.channels }}</p>
+
+        <hr>
+
+        <h2>🚗 Detection Summary</h2>
+
+        <p><b>Cars:</b> {{ result.cars }}</p>
+        <p><b>Bikes:</b> {{ result.bikes }}</p>
+        <p><b>Trucks:</b> {{ result.trucks }}</p>
+        <p><b>Buses:</b> {{ result.buses }}</p>
+        <p><b>Persons:</b> {{ result.persons }}</p>
+
+        <hr>
+
+        <h2>📄 Forensic Report</h2>
+
+        <a href="{{ url_for('static', filename='report.pdf') }}"
+           target="_blank">
+
+            <button class="report-btn">
+                Download PDF Report
+            </button>
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</body>
+
+</html>
